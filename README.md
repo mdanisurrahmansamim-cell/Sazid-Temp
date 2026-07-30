@@ -37,8 +37,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display { font-family: 'Cormorant Garamond', serif; }
-
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--night-deep); }
 ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 5px; }
@@ -152,7 +150,10 @@ body {
   align-items: stretch;
 }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; grid-template-rows: 1.4fr 1fr; }
+  .hero { 
+    grid-template-columns: 1fr; 
+    grid-template-rows: 60vh auto; 
+  }
 }
 .night-scene {
   position: relative;
@@ -162,6 +163,9 @@ body {
     linear-gradient(180deg, #050818 0%, #0a0e27 30%, #131841 60%, #1c2356 85%, #0a1428 100%);
   overflow: hidden;
   min-height: 100vh;
+}
+@media (max-width: 900px) {
+  .night-scene { min-height: 60vh; }
 }
 #starfield {
   position: absolute;
@@ -328,7 +332,12 @@ body {
   box-sizing: border-box;
 }
 @media (max-width: 900px) {
-  .purpose-panel { padding: 3rem 1.8rem; border-left: none; border-top: 1px solid rgba(244, 211, 94, 0.15); min-height: auto; }
+  .purpose-panel { 
+    padding: 4rem 1.8rem; 
+    border-left: none; 
+    border-top: 1px solid rgba(244, 211, 94, 0.15); 
+    min-height: auto; 
+  }
 }
 .purpose-panel .label {
   font-size: 0.72rem;
@@ -496,10 +505,17 @@ body {
 }
 .about-visual {
   position: relative;
-  height: 100%;
-  min-height: 500px;
+  aspect-ratio: 4/5;
+  max-height: 650px;
+  width: 100%;
   border-radius: 6px;
   overflow: hidden;
+}
+@media (max-width: 900px) {
+  .about-visual {
+    aspect-ratio: 16/10;
+    max-height: 400px;
+  }
 }
 .about-visual::before {
   content: '';

@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -147,12 +146,11 @@ body {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   overflow: hidden;
-  align-items: stretch;
 }
 @media (max-width: 900px) {
   .hero { 
     grid-template-columns: 1fr; 
-    grid-template-rows: 60vh auto; 
+    min-height: auto;
   }
 }
 .night-scene {
@@ -162,10 +160,12 @@ body {
     radial-gradient(ellipse at 30% 80%, rgba(28, 35, 86, 0.6), transparent 60%),
     linear-gradient(180deg, #050818 0%, #0a0e27 30%, #131841 60%, #1c2356 85%, #0a1428 100%);
   overflow: hidden;
-  min-height: 100vh;
 }
 @media (max-width: 900px) {
-  .night-scene { min-height: 60vh; }
+  .night-scene { 
+    height: 60vh; 
+    min-height: 400px; 
+  }
 }
 #starfield {
   position: absolute;
@@ -328,7 +328,6 @@ body {
   justify-content: center;
   padding: 4rem 3.5rem;
   border-left: 1px solid rgba(244, 211, 94, 0.15);
-  min-height: 100vh;
   box-sizing: border-box;
 }
 @media (max-width: 900px) {
